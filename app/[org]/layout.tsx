@@ -2,6 +2,11 @@ import { notFound } from "next/navigation";
 import { getOrg } from "@/lib/data/orgs";
 import { OrgProvider } from "@/components/shared/org-context";
 import { RoleProvider } from "@/components/shared/role-context";
+import { AppSidebar } from "@/components/layout/app-sidebar";
+import { CommandPalette } from "@/components/layout/command-palette";
+import { Topbar } from "@/components/layout/topbar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 export default async function OrgLayout({ children, params }: { children: React.ReactNode; params: Promise<{ org: string }> }) {
   const { org: slug } = await params;
@@ -16,7 +21,16 @@ export default async function OrgLayout({ children, params }: { children: React.
     <OrgProvider org={org}>
       <RoleProvider>
         <div style={{ "--primary": org.accent, "--sidebar-primary": org.accent, "--ring": org.accent } as React.CSSProperties} className="contents">
-          {children}
+          <TooltipProvider>
+            <SidebarProvider>
+              <AppSidebar />
+              <SidebarInset>
+                <Topbar />
+                <main className="flex-1 p-6 lg:p-8">{children}</main>
+              </SidebarInset>
+              <CommandPalette />
+            </SidebarProvider>
+          </TooltipProvider>
         </div>
       </RoleProvider>
     </OrgProvider>
