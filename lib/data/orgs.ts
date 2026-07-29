@@ -38,5 +38,5 @@ const members: Record<string, Member[]> = {
 
 export async function getMembers(orgId: string): Promise<Member[]> {
   await delay();
-  return members[orgId] ?? [];
+  return [...(members[orgId] ?? [])];
 }
