@@ -132,3 +132,9 @@
 @layer base {
   h1, h2, .font-display { font-family: var(--font-display); }
 }
+
+@media print {
+  body {
+    background: white;
+  }
+}
