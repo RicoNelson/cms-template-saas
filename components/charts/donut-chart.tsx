@@ -1,10 +1,10 @@
 "use client";
 import { Cell, Label, Pie, PieChart } from "recharts";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
 
-export function DonutChartCard({ title, description, data, valueFormatter, className }: {
-  title: string; description?: string; data: { name: string; value: number }[];
+export function DonutChartCard({ title, data, valueFormatter, className }: {
+  title: string; data: { name: string; value: number }[];
   valueFormatter?: (value: number) => string; className?: string;
 }) {
   const config = Object.fromEntries(data.map((d, i) => [d.name, { label: d.name, color: `var(--chart-${(i % 5) + 1})` }])) satisfies ChartConfig;
@@ -12,7 +12,7 @@ export function DonutChartCard({ title, description, data, valueFormatter, class
   const format = valueFormatter ?? ((v: number) => v.toLocaleString());
   return (
     <Card className={className}>
-      <CardHeader><CardTitle className="font-display text-xl">{title}</CardTitle>{description && <CardDescription>{description}</CardDescription>}</CardHeader>
+      <CardHeader><CardTitle className="font-display text-xl">{title}</CardTitle></CardHeader>
       <CardContent>
         <ChartContainer config={config} className="mx-auto aspect-square h-64">
           <PieChart>
