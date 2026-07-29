@@ -64,7 +64,7 @@ Each module's `loading.tsx` is `<TableSkeleton />`, `error.tsx` and `not-found.t
 - [ ] **Step 1: Scaffold (docs/ must survive create-next-app)**
 
 ```bash
-mv docs "$TMPDIR/folio-docs-hold" && npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir --import-alias "@/*" --use-npm --yes && mv "$TMPDIR/folio-docs-hold" docs
+mv docs "$TMPDIR/folio-docs-hold" && mv .superpowers "$TMPDIR/folio-sdd-hold" && npx create-next-app@latest . --typescript --tailwind --eslint --app --no-src-dir --import-alias "@/*" --use-npm --yes && mv "$TMPDIR/folio-docs-hold" docs && mv "$TMPDIR/folio-sdd-hold" .superpowers
 ```
 
 Expected: app scaffolded, `docs/` restored. Then: `npm i next-themes` and add scripts to package.json: `"typecheck": "tsc --noEmit"`.
