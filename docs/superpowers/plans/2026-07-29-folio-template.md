@@ -19,6 +19,7 @@
 - Every module list screen uses the shared `<DataTable>`; every module follows the anatomy: overview → list(s) → detail → RHF+Zod create/edit → `loading.tsx`/`error.tsx`/`not-found.tsx`.
 - Mock orgs: `meridian`, `northwind`, `atelier` — all screens must render for all three slugs.
 - Commit after every task (`feat:`/`docs:` conventional messages).
+- **Forms (amended after Task 2):** the current shadcn CLI has no `form` component (`form` is an empty stub upstream); `components/ui/field.tsx` was installed instead. All RHF+Zod forms use `react-hook-form`'s `useForm` + `zodResolver` directly, rendering `Field`/`FieldLabel`/`FieldError` primitives from `components/ui/field.tsx` (wire `aria-invalid`/error text from `formState.errors` manually). Any plan text mentioning "shadcn form" means this pattern.
 
 ## Module Page Pattern (reference — used by Tasks 8–14)
 
