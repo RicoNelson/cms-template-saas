@@ -20,7 +20,7 @@ export default async function OrgLayout({ children, params }: { children: React.
   return (
     <OrgProvider org={org}>
       <RoleProvider>
-        <div style={{ "--primary": org.accent, "--sidebar-primary": org.accent, "--ring": org.accent } as React.CSSProperties} className="contents">
+        <div style={{ "--primary": org.accent, "--sidebar-primary": org.accent, "--ring": org.accent, "--chart-1": org.accent } as React.CSSProperties} className="contents">
           <TooltipProvider>
             <SidebarProvider>
               <AppSidebar />

@@ -25,6 +25,7 @@ const MOCK_NOTIFICATIONS = [
 ];
 
 function humanize(segment: string) {
+  if (segment === "crm") return "CRM";
   return segment.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 

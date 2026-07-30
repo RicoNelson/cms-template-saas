@@ -137,4 +137,15 @@
   body {
     background: white;
   }
+  /* Force light ink even when printing from dark mode. */
+  :root,
+  .dark {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.24 0.012 60);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.24 0.012 60);
+    --muted: oklch(0.955 0.006 85);
+    --muted-foreground: oklch(0.5 0.014 60);
+    --border: oklch(0.905 0.007 80);
+  }
 }
