@@ -25,7 +25,7 @@ function ApprovalStepper({ approvals }: { approvals: PurchaseOrder["approvals"] 
         <li key={step.step} className="flex gap-3">
           <div className="flex flex-col items-center">
             {step.state === "done" ? (
-              <CheckCircle2 className="size-5 shrink-0 text-chart-3" />
+              <CheckCircle2 className="size-5 shrink-0 text-status-good" />
             ) : step.state === "current" ? (
               <span className="relative flex size-5 shrink-0 items-center justify-center">
                 <span className="absolute size-2.5 animate-pulse rounded-full bg-primary" />

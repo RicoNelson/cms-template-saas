@@ -2,7 +2,7 @@ import { AlertTriangle, Clock, PiggyBank, Receipt } from "lucide-react";
 import { getInvoices, invoiceTotals, type Invoice } from "@/lib/data/accounting";
 import { formatMoney } from "@/lib/data/core";
 import { PageHeader } from "@/components/shared/page-header";
-import { StatCard } from "@/components/shared/stat-card";
+import { StatCard, StatRow } from "@/components/shared/stat-card";
 import { InvoicesTable } from "./invoices-table";
 
 // ponytail: "this month" is derived from the most-recently-issued invoice in the fixture,
@@ -33,12 +33,12 @@ export default async function InvoicesPage({ params }: { params: Promise<{ org: 
   return (
     <div className="space-y-6">
       <PageHeader title="Invoices" description="Bill clients and track receivables." />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <StatRow>
         <StatCard label="Outstanding" value={formatMoney(stats.outstanding)} icon={Receipt} />
         <StatCard label="Overdue" value={formatMoney(stats.overdue)} icon={AlertTriangle} />
         <StatCard label="Paid this month" value={formatMoney(stats.paidThisMonth)} icon={PiggyBank} />
         <StatCard label="Avg. days to pay" value={`${stats.avgDaysToPay} days`} icon={Clock} />
-      </div>
+      </StatRow>
       <InvoicesTable data={invoices} />
     </div>
   );

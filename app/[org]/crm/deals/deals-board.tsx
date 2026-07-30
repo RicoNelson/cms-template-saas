@@ -29,7 +29,7 @@ export function DealsBoard({ deals: initialDeals }: { deals: Deal[] }) {
     return {
       id: stage.id,
       label: stage.label,
-      headerClassName: stage.id === "won" ? "text-chart-3" : undefined,
+      headerClassName: stage.id === "won" ? "text-status-good" : undefined,
       items: stageDeals.map((deal) => ({
         id: deal.id,
         content: (

@@ -2,7 +2,7 @@ import { Flame, TrendingUp, Wallet } from "lucide-react";
 import { getAccounts, getCashflow, getPnl } from "@/lib/data/accounting";
 import { formatMoney } from "@/lib/data/core";
 import { PageHeader } from "@/components/shared/page-header";
-import { StatCard } from "@/components/shared/stat-card";
+import { StatCard, StatRow } from "@/components/shared/stat-card";
 import { BarChartCard } from "@/components/charts/bar-chart";
 import { AreaChartCard } from "@/components/charts/area-chart";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -73,7 +73,7 @@ export default async function ReportsPage({ params }: { params: Promise<{ org: s
                       <TableCell className="font-medium">{row.month}</TableCell>
                       <TableCell className="text-right font-mono">{formatMoney(row.income * 100)}</TableCell>
                       <TableCell className="text-right font-mono">{formatMoney(row.expenses * 100)}</TableCell>
-                      <TableCell className={cn("text-right font-mono font-medium", net >= 0 ? "text-chart-3" : "text-destructive")}>
+                      <TableCell className={cn("text-right font-mono font-medium", net >= 0 ? "text-status-good" : "text-status-critical")}>
                         {net >= 0 ? "+" : "−"}
                         {formatMoney(Math.abs(net) * 100)}
                       </TableCell>
@@ -96,11 +96,11 @@ export default async function ReportsPage({ params }: { params: Promise<{ org: s
               { key: "outflow", label: "Outflow" },
             ]}
           />
-          <div className="grid gap-4 sm:grid-cols-3">
+          <StatRow className="lg:grid-cols-3">
             <StatCard label="Cash on hand" value={formatMoney(cashOnHand)} icon={Wallet} />
             <StatCard label="Burn" value={burn > 0 ? `${formatMoney(burn * 100)}/mo` : "Cash positive"} icon={Flame} />
             <StatCard label="Runway" value={runwayMonths ? `${runwayMonths} mo` : "∞"} icon={TrendingUp} />
-          </div>
+          </StatRow>
         </TabsContent>
       </Tabs>
     </div>

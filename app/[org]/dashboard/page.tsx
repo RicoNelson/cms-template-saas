@@ -1,5 +1,5 @@
 import { PageHeader } from "@/components/shared/page-header";
-import { StatCard } from "@/components/shared/stat-card";
+import { StatCard, StatRow } from "@/components/shared/stat-card";
 import { AreaChartCard } from "@/components/charts/area-chart";
 import { DonutChartCard } from "@/components/charts/donut-chart";
 import { getDashboard } from "@/lib/data/dashboard";
@@ -14,11 +14,11 @@ export default async function DashboardPage({ params }: { params: Promise<{ org:
     <div className="space-y-8">
       <PageHeader title="Dashboard" description={`How ${org?.name ?? slug} is doing right now.`} />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <StatRow>
         {dashboard.stats.map((stat) => (
           <StatCard key={stat.label} {...stat} />
         ))}
-      </div>
+      </StatRow>
 
       <div className="grid gap-4 lg:grid-cols-3">
         <AreaChartCard

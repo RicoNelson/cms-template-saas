@@ -41,7 +41,7 @@ export function MovementsTable({ data }: { data: Movement[] }) {
       cell: ({ row }) => {
         const qty = row.original.qty;
         return (
-          <span className={cn("font-mono", qty < 0 ? "text-destructive" : "text-chart-3")}>
+          <span className={cn("font-mono", qty < 0 ? "text-destructive" : "text-status-good")}>
             {qty > 0 ? "+" : "−"}
             {Math.abs(qty)}
           </span>

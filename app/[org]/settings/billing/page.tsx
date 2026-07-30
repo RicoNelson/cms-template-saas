@@ -92,7 +92,7 @@ export default function BillingPage() {
                 <ul className="space-y-2 text-sm">
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-center gap-2">
-                      <Check className="size-4 text-chart-3" /> {f}
+                      <Check className="size-4 text-status-good" /> {f}
                     </li>
                   ))}
                 </ul>

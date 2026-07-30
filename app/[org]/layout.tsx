@@ -12,15 +12,19 @@ export default async function OrgLayout({ children, params }: { children: React.
   const { org: slug } = await params;
   const org = await getOrg(slug);
   if (!org) notFound();
-  // ponytail: the nested-wrapper dark-variant trick from the brief doesn't hold up —
-  // inline `style` always wins over a class-based override for the same custom
-  // property on the same element (verified in-browser: --primary stayed org.accent
-  // even with .dark on <html>). Falling back to the brief's documented alternative:
-  // one accent, one style prop, both themes.
+  // Inline style can't carry a light/dark fork on its own — an inline custom
+  // property beats any class-based override of the SAME property. So the inline
+  // style publishes both accents under neutral names and `.org-theme` /
+  // `.dark .org-theme` in globals.css picks which one feeds --primary, --ring and
+  // the chart ramp. The dark accent matters: reusing the light one drops the
+  // series/counterpoint pair below the colour-vision floor for two of three orgs.
   return (
     <OrgProvider org={org}>
       <RoleProvider>
-        <div style={{ "--primary": org.accent, "--sidebar-primary": org.accent, "--ring": org.accent, "--chart-1": org.accent } as React.CSSProperties} className="contents">
+        <div
+          style={{ "--org-accent": org.accent, "--org-accent-dark": org.accentDark } as React.CSSProperties}
+          className="contents org-theme"
+        >
           <TooltipProvider>
             <SidebarProvider>
               <AppSidebar />

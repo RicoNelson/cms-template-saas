@@ -76,7 +76,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                   <Progress
                     value={pct}
                     className={cn(
-                      loc.name === product.location && product.status === "low" && "[&>[data-slot=progress-indicator]]:bg-chart-4",
+                      loc.name === product.location && product.status === "low" && "[&>[data-slot=progress-indicator]]:bg-status-warning",
                       loc.name === product.location && product.status === "out" && "[&>[data-slot=progress-indicator]]:bg-destructive"
                     )}
                   />

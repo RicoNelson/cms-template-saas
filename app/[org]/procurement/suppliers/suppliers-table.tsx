@@ -19,7 +19,7 @@ function Stars({ rating }: { rating: number }) {
   return (
     <div className="flex items-center gap-0.5" aria-label={`${rating} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} className={cn("size-3.5", i < rating ? "fill-current text-chart-4" : "text-muted-foreground/30")} />
+        <Star key={i} className={cn("size-3.5", i < rating ? "fill-current text-status-warning" : "text-muted-foreground/30")} />
       ))}
     </div>
   );

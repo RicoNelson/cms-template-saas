@@ -130,7 +130,7 @@ export function InventoryTable({ data }: { data: Product[] }) {
               value={pct}
               className={cn(
                 "w-20",
-                p.status === "low" && "[&>[data-slot=progress-indicator]]:bg-chart-4",
+                p.status === "low" && "[&>[data-slot=progress-indicator]]:bg-status-warning",
                 p.status === "out" && "[&>[data-slot=progress-indicator]]:bg-destructive"
               )}
             />
